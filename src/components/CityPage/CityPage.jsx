@@ -1,7 +1,8 @@
-import { useEffect } from 'react';
+import { useEffect, useId, useState } from 'react';
 import { Navigate, useParams } from 'react-router';
 
 import { findCityPage } from '../../data/cityPages';
+import { cityPhotos } from '../../data/cityPhotos';
 import { languagePrefix } from '../../data/seo';
 import { whatsappLink } from '../../data/whatsapp';
 
@@ -15,6 +16,8 @@ const pageTranslations = {
     home: 'לעמוד הבית',
     services: 'לכל השירותים',
     prices: 'למחירון',
+    readMore: 'לקריאת הסיפור המלא',
+    readLess: 'הסתרת הסיפור',
   },
   ru: {
     label: 'Зоны обслуживания',
@@ -23,6 +26,8 @@ const pageTranslations = {
     home: 'На главную',
     services: 'Все услуги',
     prices: 'Цены',
+    readMore: 'Читать полностью',
+    readLess: 'Свернуть',
   },
   en: {
     label: 'Service areas',
@@ -31,6 +36,8 @@ const pageTranslations = {
     home: 'Home',
     services: 'All services',
     prices: 'Prices',
+    readMore: 'Read the full story',
+    readLess: 'Show less',
   },
 };
 
@@ -63,6 +70,84 @@ function withBold(text) {
     .map((part, index) =>
       index % 2 === 1 ? <strong key={part}>{part}</strong> : part,
     );
+}
+
+function JobPhoto({ src, caption }) {
+  if (!src) return null;
+
+  return (
+    <figure className="city-job__photo">
+      <img src={src} alt={caption} loading="lazy" decoding="async" />
+      <figcaption>{caption}</figcaption>
+    </figure>
+  );
+}
+
+// "Our latest job" in this city: a short preview of the report,
+// the rest opens with the "read more" button. The full text is always
+// in the page (only visually collapsed), so search engines can read it.
+function LatestJob({ job, photos, ui }) {
+  const [isOpen, setIsOpen] = useState(false);
+  const storyId = useId();
+
+  return (
+    <section className="city-job" aria-labelledby={`${storyId}-title`}>
+      <p className="city-page__label">{job.label}</p>
+      <h2 className="city-job__title" id={`${storyId}-title`}>
+        {job.title}
+      </h2>
+      <p className="city-job__date">{job.date}</p>
+      <p className="city-job__summary">{withBold(job.summary)}</p>
+
+      <div
+        className={`city-job__story${isOpen ? ' city-job__story--open' : ''}`}
+        id={storyId}
+      >
+        {job.sections.map((section, index) => (
+          <div className="city-job__section" key={section.title ?? index}>
+            {section.title && (
+              <h3 className="city-job__section-title">{section.title}</h3>
+            )}
+
+            {section.paragraphs.map((paragraph) => (
+              <p className="city-page__text" key={paragraph}>
+                {withBold(paragraph)}
+              </p>
+            ))}
+
+            {section.photo && (
+              <JobPhoto
+                src={photos[section.photo.key]}
+                caption={section.photo.caption}
+              />
+            )}
+
+            {section.photos && (
+              <div className="city-job__gallery">
+                {section.photos.map((photo) => (
+                  <JobPhoto
+                    key={photo.key}
+                    src={photos[photo.key]}
+                    caption={photo.caption}
+                  />
+                ))}
+              </div>
+            )}
+          </div>
+        ))}
+      </div>
+
+      <button
+        type="button"
+        className="city-page__button city-job__toggle"
+        aria-expanded={isOpen}
+        aria-controls={storyId}
+        onClick={() => setIsOpen((open) => !open)}
+      >
+        {isOpen ? ui.readLess : ui.readMore}
+      </button>
+    </section>
+  );
 }
 
 export default function CityPage({ language = 'he' }) {
@@ -109,6 +194,14 @@ export default function CityPage({ language = 'he' }) {
             </p>
           ))}
         </div>
+
+        {content.latestJob && (
+          <LatestJob
+            job={content.latestJob}
+            photos={cityPhotos[page.slug] ?? {}}
+            ui={ui}
+          />
+        )}
 
         <aside className="city-page__cta">
           <h2 className="city-page__cta-title">{content.ctaTitle}</h2>
