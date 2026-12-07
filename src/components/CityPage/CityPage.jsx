@@ -123,7 +123,13 @@ function LatestJob({ job, photos, ui }) {
             )}
 
             {section.photos && (
-              <div className="city-job__gallery">
+              <div
+                className={`city-job__gallery${
+                  section.photosLayout === 'landscape'
+                    ? ' city-job__gallery--landscape'
+                    : ''
+                }`}
+              >
                 {section.photos.map((photo) => (
                   <JobPhoto
                     key={photo.key}

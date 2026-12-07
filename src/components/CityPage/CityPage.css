@@ -270,6 +270,10 @@
   object-fit: cover;
 }
 
+.city-job__gallery--landscape img {
+  aspect-ratio: 4 / 3;
+}
+
 .city-job__toggle {
   margin-top: 24px;
   cursor: pointer;

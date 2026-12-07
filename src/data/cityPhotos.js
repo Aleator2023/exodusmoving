@@ -9,7 +9,20 @@ import givatayimCraneExtended from '../assets/cities/givatayim/crane-extended.we
 import givatayimPlatformLowering from '../assets/cities/givatayim/platform-lowering.webp';
 import givatayimCraneAndTruck from '../assets/cities/givatayim/crane-and-truck.webp';
 
+import rishonVilla from '../assets/cities/rishon-lezion/villa.webp';
+import rishonLivingRoomPacked from '../assets/cities/rishon-lezion/living-room-packed.webp';
+import rishonSofasBefore from '../assets/cities/rishon-lezion/sofas-before.webp';
+import rishonSofasWrapped from '../assets/cities/rishon-lezion/sofas-wrapped.webp';
+import rishonFridgeWrapped from '../assets/cities/rishon-lezion/fridge-wrapped.webp';
+
 export const cityPhotos = {
+  'rishon-lezion': {
+    villa: rishonVilla,
+    livingRoomPacked: rishonLivingRoomPacked,
+    sofasBefore: rishonSofasBefore,
+    sofasWrapped: rishonSofasWrapped,
+    fridgeWrapped: rishonFridgeWrapped,
+  },
   givatayim: {
     building: givatayimBuilding,
     truck: givatayimTruck,
