@@ -20,7 +20,9 @@ const readDocumentFromHash = () =>
   documentByHash[window.location.hash] ?? null;
 
 export default function LegalDialog({ language = 'he' }) {
-  const [documentKey, setDocumentKey] = useState(readDocumentFromHash);
+  // Closed on the first render (the page is prerendered at build time,
+  // where there is no URL hash); the hash is read once mounted.
+  const [documentKey, setDocumentKey] = useState(null);
   const dialogRef = useRef(null);
   const previousFocusRef = useRef(null);
 
@@ -30,6 +32,7 @@ export default function LegalDialog({ language = 'he' }) {
   useEffect(() => {
     const handleHashChange = () => setDocumentKey(readDocumentFromHash());
 
+    handleHashChange();
     window.addEventListener('hashchange', handleHashChange);
 
     return () => {

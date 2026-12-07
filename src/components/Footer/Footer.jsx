@@ -147,7 +147,8 @@ function Footer({ language = 'he' }) {
 
         <div className="footer__bottom">
           <div className="container footer__bottom-container">
-            <p className="footer__copyright">
+            {/* The year is prerendered at build time and may be older */}
+            <p className="footer__copyright" suppressHydrationWarning>
               © {currentYear} Exodus Moving.{' '}
               {content.copyright}
             </p>

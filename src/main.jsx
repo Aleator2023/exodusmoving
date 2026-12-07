@@ -1,5 +1,5 @@
 import { StrictMode } from 'react';
-import { createRoot } from 'react-dom/client';
+import { createRoot, hydrateRoot } from 'react-dom/client';
 import { BrowserRouter } from 'react-router';
 
 import App from './App.jsx';
@@ -8,10 +8,20 @@ import './index.css';
 
 initContactTracking();
 
-createRoot(document.getElementById('root')).render(
+const app = (
   <StrictMode>
     <BrowserRouter>
       <App />
     </BrowserRouter>
-  </StrictMode>,
+  </StrictMode>
 );
+
+const rootElement = document.getElementById('root');
+
+// Built pages already contain the rendered HTML (scripts/prerender.mjs):
+// attach to it. In dev the root is empty: render from scratch.
+if (rootElement.hasChildNodes()) {
+  hydrateRoot(rootElement, app);
+} else {
+  createRoot(rootElement).render(app);
+}
