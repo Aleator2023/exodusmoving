@@ -59,17 +59,28 @@ export const homeMeta = {
   },
 };
 
+// <lastmod> in sitemap.xml: the date (YYYY-MM-DD) a page's content really
+// changed. Google trusts it only while it is accurate, so never bump it on
+// every build. SITE_LASTMOD is for changes that touch every page (layout,
+// header, footer, prerender); a page with its own `lastmod` field (e.g. in
+// cityPages.js) uses the later of the two.
+export const SITE_LASTMOD = '2026-12-07';
+
+const laterDate = (...dates) => dates.filter(Boolean).sort().at(-1);
+
 // Every page of the site (without language prefix) with its meta per language
 // and the languages it exists in (city pages are not in every language).
 export const sitePages = [
   {
     path: '/',
     languages: LANGUAGES,
+    lastmod: SITE_LASTMOD,
     meta: (language) => homeMeta[language],
   },
   ...servicePages.map((page) => ({
     path: servicePath(page.slug),
     languages: LANGUAGES,
+    lastmod: laterDate(SITE_LASTMOD, page.lastmod),
     meta: (language) => ({
       title: page[language].metaTitle,
       description: page[language].metaDescription ?? page.he.metaDescription,
@@ -78,6 +89,7 @@ export const sitePages = [
   ...cityPages.map((page) => ({
     path: cityPath(page.slug),
     languages: page.languages,
+    lastmod: laterDate(SITE_LASTMOD, page.lastmod),
     meta: (language) => ({
       title: (page[language] ?? page.he).metaTitle,
       description: (page[language] ?? page.he).metaDescription,

@@ -15,6 +15,7 @@ export const cityPages = [
   {
     slug: 'rishon-lezion',
     languages: ['he'],
+    lastmod: '2026-12-09', // sitemap <lastmod>: update when the text changes
     he: {
       name: 'ראשון לציון',
       title: 'הובלות בראשון לציון',
@@ -128,6 +129,7 @@ export const cityPages = [
   {
     slug: 'givatayim',
     languages: ['he'],
+    lastmod: '2026-12-07', // sitemap <lastmod>: update when the text changes
     he: {
       name: 'גבעתיים',
       title: 'הובלות בגבעתיים',
