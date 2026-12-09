@@ -83,7 +83,7 @@ function JobPhoto({ src, caption }) {
   );
 }
 
-// "Our latest job" in this city: a short preview of the report,
+// A job report in this city (newest first in `jobs`): a short preview,
 // the rest opens with the "read more" button. The full text is always
 // in the page (only visually collapsed), so search engines can read it.
 function LatestJob({ job, photos, ui }) {
@@ -201,13 +201,14 @@ export default function CityPage({ language = 'he' }) {
           ))}
         </div>
 
-        {content.latestJob && (
+        {content.jobs?.map((job) => (
           <LatestJob
-            job={content.latestJob}
+            key={job.title}
+            job={job}
             photos={cityPhotos[page.slug] ?? {}}
             ui={ui}
           />
-        )}
+        ))}
 
         <aside className="city-page__cta">
           <h2 className="city-page__cta-title">{content.ctaTitle}</h2>

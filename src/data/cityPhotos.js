@@ -14,6 +14,10 @@ import rishonLivingRoomPacked from '../assets/cities/rishon-lezion/living-room-p
 import rishonSofasBefore from '../assets/cities/rishon-lezion/sofas-before.webp';
 import rishonSofasWrapped from '../assets/cities/rishon-lezion/sofas-wrapped.webp';
 import rishonFridgeWrapped from '../assets/cities/rishon-lezion/fridge-wrapped.webp';
+import rishonBeerYaakovTruck from '../assets/cities/rishon-lezion/beer-yaakov-truck.webp';
+import rishonBeerYaakovRamp from '../assets/cities/rishon-lezion/beer-yaakov-ramp.webp';
+import rishonBeerYaakovLoaded from '../assets/cities/rishon-lezion/beer-yaakov-loaded.webp';
+import rishonBeerYaakovDelivered from '../assets/cities/rishon-lezion/beer-yaakov-delivered.webp';
 
 export const cityPhotos = {
   'rishon-lezion': {
@@ -22,6 +26,10 @@ export const cityPhotos = {
     sofasBefore: rishonSofasBefore,
     sofasWrapped: rishonSofasWrapped,
     fridgeWrapped: rishonFridgeWrapped,
+    beerYaakovTruck: rishonBeerYaakovTruck,
+    beerYaakovRamp: rishonBeerYaakovRamp,
+    beerYaakovLoaded: rishonBeerYaakovLoaded,
+    beerYaakovDelivered: rishonBeerYaakovDelivered,
   },
   givatayim: {
     building: givatayimBuilding,
